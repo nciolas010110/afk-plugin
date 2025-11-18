@@ -1,0 +1,13 @@
+name: AfkPlugin
+main: de.example.afk.AfkPlugin
+version: 1.0.0
+api-version: 1.21
+commands:
+  afk:
+    description: Toggle AFK mode
+    usage: /<command>
+    permission: afk.use
+permissions:
+  afk.use:
+    description: Allows using /afk
+    default: true
