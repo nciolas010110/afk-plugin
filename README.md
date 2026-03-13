@@ -76,4 +76,40 @@ Dieses Projekt ist für Test- und Lernzwecke erstellt.
 
 ---
 
+## 📊 Grafana Homelab Dashboard
+
+Im Ordner `grafana/dashboards/` befindet sich ein importierbares Grafana-Dashboard für das Homelab.
+
+### Wo liegt die Datei?
+
+```
+grafana/
+└── dashboards/
+    └── meine-dienste.json
+```
+
+### Import in Grafana
+
+1. Grafana öffnen → **Dashboards** → **Import**
+2. Auf **"Upload dashboard JSON file"** klicken
+3. Datei `grafana/dashboards/meine-dienste.json` auswählen
+4. Auf **Import** klicken – fertig! ✅
+
+> **Hinweis:** Das Dashboard nutzt ausschließlich Text-Panels (kein Datasource nötig).  
+> Die Monitoring-Panels (CPU/RAM/Disk/Network) sind Platzhalter und werden aktiv, sobald Prometheus + Node Exporter konfiguriert sind.
+
+### Dashboard-Inhalt
+
+| Abschnitt | Beschreibung |
+|-----------|-------------|
+| 📋 Übersicht | Netzwerk-Infos, Proxmox, Grafana-URL, WireGuard-Hinweis |
+| 🔗 Quick Links | Direktlinks zu allen 12 Diensten (Infrastruktur / Smart Home & KI / Server & Web) |
+| 📋 VM / IP Übersicht | Alle VMs SRV_HA_01–SRV_VPN_01 + NAS mit OS, IP, Zweck |
+| 🔌 Ports & Extern | Alle relevanten Ports mit Protokoll und Erreichbarkeit |
+| 📊 Monitoring | Platzhalter für CPU, RAM, Disk, Network (PromQL vorbereitet) |
+| 🟢 Service-Status | Platzhalter für Uptime Kuma Integration |
+| 📝 Notizen & ToDo | Fehlende Backups/USV, nächste Schritte |
+
+---
+
 **Entwickelt mit ❤️ für Minecraft Server**

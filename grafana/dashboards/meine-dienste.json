@@ -1,0 +1,216 @@
+{
+  "__inputs": [],
+  "__elements": {},
+  "__requires": [
+    {
+      "type": "grafana",
+      "id": "grafana",
+      "name": "Grafana",
+      "version": "12.4.0"
+    },
+    {
+      "type": "panel",
+      "id": "text",
+      "name": "Text",
+      "version": ""
+    },
+    {
+      "type": "panel",
+      "id": "table",
+      "name": "Table",
+      "version": ""
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": { "type": "grafana", "uid": "-- Grafana --" },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Homelab Übersicht – Meine Dienste, VMs, Ports und Monitoring",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "## 🏠 Homelab – Meine Dienste\n\n| Parameter | Wert | Notiz |\n|---|---|---|\n| **Netzwerk** | 192.168.1.0/24 | Layer-2 LAN, eine NIC (vmbr0) |\n| **Gateway / Router** | 192.168.1.1 | Standard Gateway |\n| **DNS** | 192.168.1.18 | Pi-hole |\n| **DHCP Range** | 192.168.1.100 – 192.168.1.230 | für Clients (PC, Handy, IoT) |\n| **Proxmox Host** | SRV_PRX_01 · 192.168.1.10 | Proxmox VE, statisch |\n| **Grafana URL** | http://192.168.1.16:3000 | SRV_GRAF_01 |\n| **NAS** | 192.168.1.193 | bestehend, statisch |\n\n> 🔒 **Sicherheitshinweis:** Externer Zugriff auf interne Dienste **ausschließlich über WireGuard VPN** (Port 10086/udp). Öffentlich erreichbar sind nur Webserver (80/443) und optional Minecraft (25565/tcp).",
+        "mode": "markdown"
+      },
+      "title": "📋 Übersicht & Netzwerk",
+      "type": "text"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 6 },
+      "id": 20,
+      "title": "🔗 Quick Links",
+      "type": "row"
+    },
+    {
+      "gridPos": { "h": 10, "w": 8, "x": 0, "y": 7 },
+      "id": 2,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🖥️ Infrastruktur\n\n| Dienst | Link |\n|--------|------|\n| 🟧 Proxmox | [https://192.168.1.10:8006](https://192.168.1.10:8006) |\n| 💾 NAS | [http://192.168.1.193](http://192.168.1.193) |\n| 📊 Grafana | [http://192.168.1.16:3000](http://192.168.1.16:3000) |\n| 🌐 Router | [http://192.168.1.1](http://192.168.1.1) |\n| 🔑 Vaultwarden | [https://192.168.1.17:8000/](https://192.168.1.17:8000/) |\n| 🚫 Pi-hole Admin | [http://192.168.1.18/admin/](http://192.168.1.18/admin/) |\n| 🛠️ Proxmox Helper Scripts | [community-scripts.github.io](https://community-scripts.github.io/ProxmoxVE/) |",
+        "mode": "markdown"
+      },
+      "title": "🖥️ Infrastruktur",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 10, "w": 8, "x": 8, "y": 7 },
+      "id": 3,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🏡 Smart Home & KI\n\n| Dienst | Link |\n|--------|------|\n| 🏠 Home Assistant | [http://192.168.1.11:8123](http://192.168.1.11:8123) |\n| 🤖 AI Agent | [http://192.168.1.15](http://192.168.1.15) |\n| 🔒 WireGuard VPN | SRV_VPN_01 · 192.168.1.19 |",
+        "mode": "markdown"
+      },
+      "title": "🏡 Smart Home & KI",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 10, "w": 8, "x": 16, "y": 7 },
+      "id": 4,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🌍 Server & Web\n\n| Dienst | Link |\n|--------|------|\n| 🖧 Webserver | [http://192.168.1.13](http://192.168.1.13) |\n| 🧪 Test-Server | [http://192.168.1.14](http://192.168.1.14) |\n| 🎮 Minecraft | 192.168.1.12:25565 |",
+        "mode": "markdown"
+      },
+      "title": "🌍 Server & Web",
+      "type": "text"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 17 },
+      "id": 21,
+      "title": "📦 VMs & Dienste",
+      "type": "row"
+    },
+    {
+      "gridPos": { "h": 12, "w": 14, "x": 0, "y": 18 },
+      "id": 5,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 📋 VM / IP Übersicht\n\n| VM Name | OS | IP | Zweck | RAM | vCPU |\n|---------|----|----|-------|-----|------|\n| SRV_HA_01 | Home Assistant OS | 192.168.1.11 | Smart Home Steuerung | 2–4 GB | 2 |\n| SRV_MC_01 | Ubuntu Server | 192.168.1.12 | Minecraft Server | 3–4 GB | 2–4 |\n| SRV_UB_01 | Ubuntu Server | 192.168.1.13 | Webserver / Website / Scraper | 1 GB | 1 |\n| SRV_TEST_01 | Ubuntu Server | 192.168.1.14 | Testen, Basteln, Experimente | 4–8 GB | 2 |\n| SRV_AI_01 | Ubuntu Server | 192.168.1.15 | AI-Agent / Automationen | 4 GB | 2–4 |\n| SRV_GRAF_01 | Grafana | 192.168.1.16 | Dashboard / Monitoring | 0,5 GB | 1 |\n| SRV_PSW_01 | Vaultwarden | 192.168.1.17 | Passwortmanager | 6 GB | 4 |\n| SRV_Pihole_01 | Pi-hole | 192.168.1.18 | DNS / Werbeblocker | 0,5 GB | 1 |\n| SRV_VPN_01 | WireGuard | 192.168.1.19 | VPN | 0,5 GB | 1 |\n| NAS | — | 192.168.1.193 | Netzwerkspeicher (bestehend) | — | — |",
+        "mode": "markdown"
+      },
+      "title": "📋 VM / IP Übersicht",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 12, "w": 10, "x": 14, "y": 18 },
+      "id": 6,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🔌 Ports & externer Zugriff\n\n| Dienst | Port / Protokoll | Extern? |\n|--------|------------------|---------|\n| 🌐 Webserver | 80/tcp, 443/tcp | ✅ Ja |\n| 🎮 Minecraft | 25565/tcp | ✅ Ja (optional) |\n| 🔒 WireGuard VPN | 10086/udp | ✅ Ja |\n| 🏠 Home Assistant | 8123/tcp | 🔒 Nur intern |\n| 🟧 Proxmox | 8006/tcp | 🔒 Nur intern |\n| 📊 Grafana | 3000/tcp | 🔒 Nur intern |\n| 🔑 Vaultwarden | 8000/tcp | 🔒 Nur intern |\n| 🚫 Pi-hole DNS | 53/tcp+udp | 🔒 Nur intern |\n\n> 🔒 Interner Zugriff von außen nur via **WireGuard** (192.168.1.19).",
+        "mode": "markdown"
+      },
+      "title": "🔌 Ports & externer Zugriff",
+      "type": "text"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 30 },
+      "id": 22,
+      "title": "📊 Monitoring (coming soon)",
+      "type": "row"
+    },
+    {
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 31 },
+      "id": 7,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🖥️ CPU Auslastung\n\n⏳ *Platzhalter – Prometheus + Node Exporter noch nicht konfiguriert.*\n\n**Geplante PromQL-Metrik:**\n```\n100 - (avg by(instance)(\n  rate(node_cpu_seconds_total\n    {mode='idle'}[5m])\n) * 100)\n```",
+        "mode": "markdown"
+      },
+      "title": "CPU (Platzhalter)",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 31 },
+      "id": 8,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 💾 RAM Auslastung\n\n⏳ *Platzhalter – Prometheus + Node Exporter noch nicht konfiguriert.*\n\n**Geplante PromQL-Metrik:**\n```\n(1 - node_memory_MemAvailable_bytes\n   / node_memory_MemTotal_bytes\n) * 100\n```",
+        "mode": "markdown"
+      },
+      "title": "RAM (Platzhalter)",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 31 },
+      "id": 9,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 💿 Festplatten-Auslastung\n\n⏳ *Platzhalter – Prometheus + Node Exporter noch nicht konfiguriert.*\n\n**Geplante PromQL-Metrik:**\n```\n(1 - node_filesystem_avail_bytes\n   / node_filesystem_size_bytes\n) * 100\n```",
+        "mode": "markdown"
+      },
+      "title": "Disk (Platzhalter)",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 31 },
+      "id": 10,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🌐 Netzwerk-Durchsatz\n\n⏳ *Platzhalter – Prometheus + Node Exporter noch nicht konfiguriert.*\n\n**Geplante PromQL-Metriken:**\n```\nrate(node_network_receive_bytes_total[5m])\nrate(node_network_transmit_bytes_total[5m])\n```",
+        "mode": "markdown"
+      },
+      "title": "Network (Platzhalter)",
+      "type": "text"
+    },
+    {
+      "gridPos": { "h": 5, "w": 24, "x": 0, "y": 37 },
+      "id": 11,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 🟢 Service-Status\n\n⏳ *Platzhalter – Uptime Kuma noch nicht eingerichtet.*\n\nSobald **Uptime Kuma** installiert ist, kann hier über die Grafana-Integration oder iFrame-Einbettung der aktuelle Status aller Dienste angezeigt werden.\n\n**Geplante Services:** Proxmox · Home Assistant · Grafana · Vaultwarden · Pi-hole · Webserver · Minecraft · AI Agent · WireGuard",
+        "mode": "markdown"
+      },
+      "title": "🟢 Service-Status (Platzhalter)",
+      "type": "text"
+    },
+    {
+      "collapsed": false,
+      "gridPos": { "h": 1, "w": 24, "x": 0, "y": 42 },
+      "id": 23,
+      "title": "📝 Notizen & ToDo",
+      "type": "row"
+    },
+    {
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 43 },
+      "id": 12,
+      "options": {
+        "code": { "language": "plaintext", "showLineNumbers": false, "showMiniMap": false },
+        "content": "### 📝 Notizen & ToDo\n\n#### ⚠️ Noch nicht konfiguriert\n- ❌ **Backups** – Proxmox Backup Server / externe Backup-Strategie fehlt noch\n- ❌ **USV / UPS** – Keine unterbrechungsfreie Stromversorgung konfiguriert\n\n#### ✅ Nächste Schritte\n- [ ] **Uptime Kuma** installieren (SRV_TEST_01 oder eigene VM) → Service-Monitoring & Alerting\n- [ ] **Prometheus + Node Exporter** auf allen VMs einrichten → Metriken sammeln\n- [ ] **Grafana Datasource** für Prometheus anlegen → Monitoring-Panels aktivieren\n- [ ] **Nginx Proxy Manager** (NPM) einrichten → Reverse Proxy mit SSL für alle Dienste\n- [ ] **Proxmox Backup Server** konfigurieren → regelmäßige VM-Backups\n- [ ] **Alerting** in Grafana konfigurieren (z. B. per Telegram / E-Mail)",
+        "mode": "markdown"
+      },
+      "title": "📝 Notizen & ToDo",
+      "type": "text"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 42,
+  "tags": ["homelab", "overview", "meine-dienste"],
+  "templating": { "list": [] },
+  "time": { "from": "now-6h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Meine Dienste",
+  "uid": "homelab-main-02",
+  "version": 1,
+  "weekStart": ""
+}
